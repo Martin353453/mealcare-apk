@@ -1643,8 +1643,12 @@ function toggleTheme(){
 // ---------- 关怀模式 (Care Mode + 中文语音播报) ----------
 function isCareMode(){ return document.documentElement.getAttribute('data-care') === 'on'; }
 function speakCare(text){
-  if (!isCareMode() || !store.get('care_voice', true)) return;
+  if (!isCareMode() || !store.get('care_voice', true) || !text) return;
   try {
+    if (window.AndroidBridge && window.AndroidBridge.speak) {
+      window.AndroidBridge.speak(String(text));
+      return;
+    }
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -1667,7 +1671,14 @@ function toggleCareVoice(){
   store.set('care_voice', next);
   syncVoiceBtn();
   showToast(next ? '已开启语音播报' : '已关闭语音播报');
-  if (next) speakCare('语音播报已开启');
+  if (next) {
+    speakCare('语音播报已开启');
+  } else {
+    try {
+      if (window.AndroidBridge && window.AndroidBridge.stopSpeak) window.AndroidBridge.stopSpeak();
+      else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch(e){}
+  }
 }
 function applyCareMode(on){
   document.documentElement.setAttribute('data-care', on ? 'on' : 'off');
