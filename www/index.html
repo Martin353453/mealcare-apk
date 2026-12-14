@@ -101,6 +101,7 @@ body{
   background-size:100% 100%;
   background-attachment:fixed;
   min-height:100vh;
+  min-height:100dvh;
   overflow-x:hidden;
   padding:calc(var(--safe-top) + 10px) 16px calc(var(--nav-h) + var(--safe-bot) + 34px);
   -webkit-font-smoothing:antialiased;
@@ -109,20 +110,22 @@ body{
 
 .wrap{position:relative;z-index:1;max-width:580px;margin:0 auto}
 
-/* 顶部极简 Header */
+/* 顶部极简自适应 Header（手机端自动分两行，永不竖排挤压） */
 .hello{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 10px;
   margin-bottom:18px;padding:2px 2px 0;
 }
+.hello > div:first-child{flex:1 1 220px;min-width:0}
 .greet{
   font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.2px;
-  margin-bottom:2px;
+  margin-bottom:2px;line-height:1.35;
 }
 .hello h1{
-  font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1.12;color:var(--ink);
+  font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1.15;color:var(--ink);
+  white-space:nowrap;
 }
-.hello .sub{color:var(--muted);font-size:13.5px;font-weight:500;margin-top:3px}
-.head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.hello .sub{color:var(--muted);font-size:13.5px;font-weight:500;margin-top:3px;white-space:nowrap}
+.head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex-shrink:0;max-width:100%}
 
 /* 顶部液态玻璃胶囊控件 & 一键深浅色胶囊开关 */
 .status-pill{
@@ -1619,6 +1622,11 @@ function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
   const meta = document.getElementById('meta-theme');
   if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0E18' : '#EFF1FE');
+  try {
+    if (window.AndroidBridge && window.AndroidBridge.setLightBars) {
+      window.AndroidBridge.setLightBars(t !== 'dark');
+    }
+  } catch(e){}
   ['theme-btn','auth-theme-switch'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
