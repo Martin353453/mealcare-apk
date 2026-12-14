@@ -37,6 +37,9 @@ jobs:
           if ! grep -q "CALL_PHONE" "$MANIFEST"; then
             sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CALL_PHONE" />|' "$MANIFEST"
           fi
+          if ! grep -q "TTS_SERVICE" "$MANIFEST"; then
+            sed -i 's|</manifest>|    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n        </intent>\n    </queries>\n</manifest>|' "$MANIFEST"
+          fi
 
       - name: 编译生成 APK
         run: |
