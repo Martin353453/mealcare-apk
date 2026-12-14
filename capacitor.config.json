@@ -1,0 +1,12 @@
+{
+  "appId": "com.martin.mealcare",
+  "appName": "用餐关怀",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

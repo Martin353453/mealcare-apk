@@ -1,0 +1,15 @@
+{
+  "name": "用餐关怀",
+  "short_name": "用餐关怀",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EFF1FE",
+  "theme_color": "#6C72FF",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
