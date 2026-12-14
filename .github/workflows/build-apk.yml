@@ -29,8 +29,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: 允许拨号 (tel:) 与联网权限
+      - name: 配置全面屏沉浸式无黑边与拨号权限
         run: |
+          cp android-patches/MainActivity.java android/app/src/main/java/com/martin/mealcare/MainActivity.java
+          cp android-patches/styles.xml android/app/src/main/res/values/styles.xml
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if ! grep -q "CALL_PHONE" "$MANIFEST"; then
             sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CALL_PHONE" />|' "$MANIFEST"
